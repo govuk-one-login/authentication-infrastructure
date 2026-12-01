@@ -41,7 +41,7 @@
   },
   {
     "ParameterKey": "VpcStackName",
-    "ParameterValue": "vpc"
+    "ParameterValue": "spoke-vpc"
   },
   {
     "ParameterKey": "OneLoginRepositoryName",
