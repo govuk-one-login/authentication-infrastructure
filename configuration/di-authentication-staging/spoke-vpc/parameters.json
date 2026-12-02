@@ -90,5 +90,13 @@
   {
     "ParameterKey": "FlowLogCloudWatchEnabled",
     "ParameterValue": "Yes"
+  },
+  {
+    "ParameterKey": "VpcPeeringConnectionId",
+    "ParameterValue": "pcx-0c340a6b22e601d87"
+  },
+  {
+    "ParameterKey": "VpcPeeringRequesterCidr",
+    "ParameterValue": "10.0.0.0/16"
   }
 ]
