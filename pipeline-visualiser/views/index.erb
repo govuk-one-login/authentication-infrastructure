@@ -89,10 +89,41 @@
 </section>
 
 <h2 class="govuk-heading-m">Pipeline groups</h2>
-<ul class="govuk-list govuk-list--bullet govuk-list--spaced">
-  <% view.pipeline_groups.each do |group| %>
-    <li>
-      <a href="/group/<%= slugify(group.name) %>" class="govuk-link"><%= group.name %></a> <%= erb :'partials/label', :locals => {status: group.status } %>
-    </li>
-  <% end %>
-</ul>
+<% app_groups = view.pipeline_groups.select { |g| g.name.start_with?("App") } %>
+<% experian_groups = view.pipeline_groups.select { |g| g.name.start_with?("Experian") } %>
+<% data_groups = view.pipeline_groups.select { |g| g.name.start_with?("Data") } %>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third">
+    <h3 class="govuk-heading-s">Auth App Pipelines</h3>
+    <ul class="govuk-list govuk-list--spaced">
+      <% app_groups.each do |group| %>
+        <li>
+          <a href="/group/<%= slugify(group.name) %>" class="govuk-link"><%= group.name %></a>
+          <%= erb :'partials/label', :locals => {status: group.status } %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <h3 class="govuk-heading-s">Auth Experian Pipelines</h3>
+    <ul class="govuk-list govuk-list--spaced">
+      <% experian_groups.each do |group| %>
+        <li>
+          <a href="/group/<%= slugify(group.name) %>" class="govuk-link"><%= group.name %></a>
+          <%= erb :'partials/label', :locals => {status: group.status } %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <h3 class="govuk-heading-s">Auth Data Pipelines</h3>
+    <ul class="govuk-list govuk-list--spaced">
+      <% data_groups.each do |group| %>
+        <li>
+          <a href="/group/<%= slugify(group.name) %>" class="govuk-link"><%= group.name %></a>
+          <%= erb :'partials/label', :locals => {status: group.status } %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
