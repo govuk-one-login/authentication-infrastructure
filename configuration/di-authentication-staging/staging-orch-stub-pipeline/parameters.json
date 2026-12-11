@@ -14,5 +14,13 @@
   {
     "ParameterKey": "IncludePromotion",
     "ParameterValue": "Yes"
+  },
+  {
+    "ParameterKey": "SlackNotificationType",
+    "ParameterValue": "Failures"
+  },
+  {
+    "ParameterKey": "BuildNotificationStackName",
+    "ParameterValue": "build-notifications"
   }
 ]
