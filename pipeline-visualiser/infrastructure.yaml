@@ -10,7 +10,7 @@ Parameters:
   VpcStackName:
     Type: String
     Description: Name of the VPC stack to import values from
-    Default: "vpc"
+    Default: "spoke-vpc"
 
   DeployAccountId:
     Type: String
@@ -241,6 +241,7 @@ Resources:
     DependsOn:
       - ALBListener
       - ALBListenerHTTPS
+      - CodePipelineVPCEndpoint
     Properties:
       ServiceName: !Sub "${Environment}-pipeline-visualiser-service"
       Cluster: !Ref ECSCluster
