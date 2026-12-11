@@ -180,7 +180,6 @@ Resources:
         - arn:aws:iam::aws:policy/AWSCodePipeline_ReadOnlyAccess
 
   # VPC Endpoints for AWS Services This is required for ECS to List the codepipline
-  # If deploying in firewall subnet this Endpoint is not needed
   CodePipelineVPCEndpoint:
     Type: AWS::EC2::VPCEndpoint
     Condition: IsBuildEnv
@@ -290,9 +289,9 @@ Resources:
       Scheme: internet-facing
       Type: application
       Subnets:
-        - Fn::ImportValue: !Sub "${VpcStackName}-FirewallSubnetIdA"
-        - Fn::ImportValue: !Sub "${VpcStackName}-FirewallSubnetIdB"
-        - Fn::ImportValue: !Sub "${VpcStackName}-FirewallSubnetIdC"
+        - Fn::ImportValue: !Sub "${VpcStackName}-PublicSubnetIdA"
+        - Fn::ImportValue: !Sub "${VpcStackName}-PublicSubnetIdB"
+        - Fn::ImportValue: !Sub "${VpcStackName}-PublicSubnetIdC"
       SecurityGroups:
         - !Ref ALBSecurityGroup
 
@@ -300,13 +299,12 @@ Resources:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
     Condition: IsBuildEnv
     Properties:
-      Name: !Sub "${Environment}-pipeline-visualiser-tg"
       Port: 4567
       Protocol: HTTP
       VpcId:
         Fn::ImportValue: !Sub ${VpcStackName}-VpcId
       TargetType: ip
-      HealthCheckPath: /
+      HealthCheckPath: /health
       HealthCheckProtocol: HTTP
       HealthCheckIntervalSeconds: 11
       HealthCheckTimeoutSeconds: 10

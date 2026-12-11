@@ -18,8 +18,13 @@ set :public_folder, 'public'
 set :bind, '0.0.0.0'
 
 before do
+  pass if request.path_info == '/health'
   client_ip = request.env['HTTP_X_FORWARDED_FOR']&.split(',')&.first&.strip || request.ip
   halt 403, 'Access denied. Please connect to VPN to access this service.' unless IPAuthorizer.authorized?(client_ip)
+end
+
+get '/health' do
+  status 200
 end
 
 helpers do
