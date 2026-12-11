@@ -12,6 +12,14 @@
     "ParameterValue": "authentication-stubs"
   },
   {
+    "ParameterKey": "SlackNotificationType",
+    "ParameterValue": "Failures"
+  },
+  {
+    "ParameterKey": "BuildNotificationStackName",
+    "ParameterValue": "build-notifications"
+  },
+  {
     "ParameterKey": "IncludePromotion",
     "ParameterValue": "No"
   }
