@@ -37,32 +37,29 @@ is_sso_mode = ENV.fetch('PIPELINE_VISUALISER_SSO_MODE', 'false') == 'true'
 
 config = YAML.safe_load_file('./config.yml')
 
-aws_clients = []
 if is_sso_mode
+  sso_clients_by_role = {}
   config['roles'].each do |role|
-    if role['sso_config']
-      aws_clients << {
-        'client' => SSOAWSSDKFactory.new_code_pipeline(role['sso_config'])
-      }
-    end
+    next unless role['sso_config']
+    sso_clients_by_role[role['sso_config']['sso_account_id'].to_s] = SSOAWSSDKFactory.new_code_pipeline(role['sso_config'])
   end
+  aws_client_factory = ->(role_arn) {
+    account_id = role_arn.split(':')[4]
+    sso_clients_by_role[account_id]
+  }
 else
-  # Use ECS task role with cross-account role assumption
-  config['ecs_roles'].each do |role_config|
-    aws_clients << {
-      'client' => LiveAWSSDKFactory.new_code_pipeline(role_config['role_arn']),
-      'gds_cli_role' => role_config['role_arn']
-    }
-  end
+  live_clients_by_role = {}
+  aws_client_factory = ->(role_arn) {
+    live_clients_by_role[role_arn] ||= LiveAWSSDKFactory.new_code_pipeline(role_arn)
+  }
 end
 
-pipelines_map = start_background_pipeline_status_updater(aws_clients)
+pipelines_map = start_background_pipeline_status_updater(aws_client_factory, config['groups'])
 
 get '/' do
   groups = []
-  config['groups'].each_key do |k|
-    group_elements = config['groups'][k]
-    group_pipelines = group_elements
+  config['groups'].each do |k, group_config|
+    group_pipelines = group_config['pipelines']
                       .map { |name| pipelines_map.fetch(name, nil) }
                       .reject(&:nil?)
     group = PipelineGroup.new(k, group_pipelines)
@@ -82,7 +79,7 @@ get '/group/:group_slug' do
   group = all_groups.find { |grp| params['group_slug'] == slugify(grp[0]) }
   pass if group.nil?
 
-  pipeline_names = group[1]
+  pipeline_names = group[1]['pipelines']
   pipelines = pipeline_names
               .map { |name| pipelines_map.fetch(name, nil) }
               .reject(&:nil?)
@@ -101,7 +98,7 @@ get '/group/:group_slug/pipeline/:pipeline_slug/history' do
   group = all_groups.find { |grp| params['group_slug'] == slugify(grp[0]) }
   pass if group.nil?
 
-  pipeline_slugs_to_names = group[1].map { |name| [slugify(name), name] }.to_h
+  pipeline_slugs_to_names = group[1]['pipelines'].map { |name| [slugify(name), name] }.to_h
   pass unless pipeline_slugs_to_names.keys.include? params['pipeline_slug']
 
   group_name = group_slugs_to_names[params['group_slug']]
@@ -126,7 +123,7 @@ get '/group/:group_slug/pipeline/:pipeline_slug' do
   group = all_groups.find { |grp| params['group_slug'] == slugify(grp[0]) }
   pass if group.nil?
 
-  pipeline_slugs_to_names = group[1].map { |name| [slugify(name), name] }.to_h
+  pipeline_slugs_to_names = group[1]['pipelines'].map { |name| [slugify(name), name] }.to_h
   pass unless pipeline_slugs_to_names.keys.include? params['pipeline_slug']
 
   group_name = group_slugs_to_names[params['group_slug']]

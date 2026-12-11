@@ -7,15 +7,14 @@ require_relative "lib/models/pipeline_stage"
 require_relative "lib/models/pipeline_summary"
 require_relative "lib/pipeline_history_store"
 
-def start_background_pipeline_status_updater(aws_clients)
+def start_background_pipeline_status_updater(aws_client_factory, groups_config)
   pipelines_map = Concurrent::Map.new
   history_store = PipelineHistoryStore.new
 
   task = Concurrent::TimerTask.new(execution_interval: 30, run_now: true) do
-    aws_clients.each do |client_config|
-      client = client_config["client"]
-      all_pipelines = client.list_pipelines
-      pipeline_names = all_pipelines.pipelines.map(&:name)
+    groups_config.each do |_group_name, group_config|
+      client = aws_client_factory.call(group_config["role_arn"])
+      pipeline_names = group_config["pipelines"]
 
       pipeline_names.each do |pipeline|
         state = client.get_pipeline_state({
@@ -37,15 +36,17 @@ def start_background_pipeline_status_updater(aws_clients)
           pipeline_execution_id: latest_id,
         })
 
-        viewdata = generate_pipeline_viewdata(state, latest.pipeline_execution, latest_execution_summary.start_time, client_config["gds_cli_role"] || "", latest_execution_summary.status)
+        viewdata = generate_pipeline_viewdata(state, latest.pipeline_execution, latest_execution_summary.start_time, group_config["role_arn"], latest_execution_summary.status)
 
         pipelines_map[viewdata.name] = viewdata
         history_store.save(viewdata)
 
-        # Save any other terminal executions that aren't the latest
+        # Save any other terminal executions that aren't the latest (only when history store is available)
+        next unless PipelineHistoryStore::TABLE_NAME
         executions.pipeline_execution_summaries.each do |exec_summary|
           next if exec_summary.pipeline_execution_id == latest_id
           next unless PipelineHistoryStore::TERMINAL_STATUSES.include?(exec_summary.status.to_s)
+          next if history_store.exists?(pipeline, exec_summary.pipeline_execution_id)
 
           full_exec = client.get_pipeline_execution({
             pipeline_name: pipeline,
@@ -60,7 +61,6 @@ def start_background_pipeline_status_updater(aws_clients)
           puts "Error saving history for #{pipeline} execution #{exec_summary.pipeline_execution_id}: #{e.message}"
         end
       rescue StandardError => e
-        # Log only error message, not full backtrace
         puts "Error processing pipeline #{pipeline}: #{e.message}"
       end
     end

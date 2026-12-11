@@ -46,104 +46,201 @@ roles:
       sso_role_name: DeployStatusAccessPermission
       sso_region: eu-west-2
       sso_session: di-sso
-
-ecs_roles:
-  - role_arn: "arn:aws:iam::058264536367:role/codepipeline-readonly"
-  - role_arn: "arn:aws:iam::975050272416:role/codepipeline-readonly"
-  - role_arn: "arn:aws:iam::653994557586:role/codepipeline-readonly"
-  - role_arn: "arn:aws:iam::851725205974:role/codepipeline-readonly"
-  - role_arn: "arn:aws:iam::211125600642:role/codepipeline-readonly"
-  - role_arn: "arn:aws:iam::211125303002:role/codepipeline-readonly"
-  # - role_arn: "arn:aws:iam::172348255554:role/codepipeline-readonly"
-  # - role_arn: "arn:aws:iam::761723964695:role/codepipeline-readonly"
-  # - role_arn: "arn:aws:iam::758531536632:role/codepipeline-readonly"
+  - sso_config:
+      sso_account_id: 590183679200 #di-auth-check-experian-dev
+      sso_role_name: ReadOnlyAccessPermission
+      sso_region: eu-west-2
+      sso_session: di-sso
+  - sso_config:
+      sso_account_id: 851725166715 #di-auth-check-experian-build
+      sso_role_name: ReadOnlyAccessPermission
+      sso_region: eu-west-2
+      sso_session: di-sso
+  - sso_config:
+      sso_account_id: 891377189576 #di-auth-check-experian-staging
+      sso_role_name: ReadOnlyAccessPermission
+      sso_region: eu-west-2
+      sso_session: di-sso
+  - sso_config:
+      sso_account_id: 211125427676 #di-auth-check-experian-integration
+      sso_role_name: DeployStatusAccessPermission
+      sso_region: eu-west-2
+      sso_session: di-sso
+  - sso_config:
+      sso_account_id: 637423504848 #di-auth-check-experian-production
+      sso_role_name: DeployStatusAccessPermission
+      sso_region: eu-west-2
+      sso_session: di-sso
 
 groups:
 
-  "AuthDev1":
-    - "authdev1-api-pipeline-Pipeline-iWYTJJdutUPS"
-    - "authdev1-frontend-pipeline-Pipeline-IccQA00xaTDe"
-    - "authdev1-ipv-stub-pipeline-Pipeline-1fl9dazOEW8z"
-    - "authdev1-orch-stub-pipeline-Pipeline-efruDJiWL8MU"
-    - "authdev1-utils-pipeline-Pipeline-VVsgPUUPLFix"
-    - "authdev1-amc-stub-pipeline-Pipeline-KMWCG3na65fX"
-    - "authdev1-account-management-pipeline-Pipeline-6sSAibdPpco7"
-    - "authdev1-stubs-api-pipeline-Pipeline-mCTXaHOEVCmx"
+  "App AuthDev1":
+    role_arn: "arn:aws:iam::975050272416:role/codepipeline-readonly"
+    pipelines:
+      - "authdev1-api-pipeline-Pipeline-iWYTJJdutUPS"
+      - "authdev1-frontend-pipeline-Pipeline-IccQA00xaTDe"
+      - "authdev1-ipv-stub-pipeline-Pipeline-1fl9dazOEW8z"
+      - "authdev1-orch-stub-pipeline-Pipeline-efruDJiWL8MU"
+      - "authdev1-utils-pipeline-Pipeline-VVsgPUUPLFix"
+      - "authdev1-amc-stub-pipeline-Pipeline-KMWCG3na65fX"
+      - "authdev1-account-management-pipeline-Pipeline-6sSAibdPpco7"
+      - "authdev1-stubs-api-pipeline-Pipeline-mCTXaHOEVCmx"
 
-  "AuthDev2":
-    - "authdev2-api-pipeline-Pipeline-yfa0OOUbijR6"
-    - "authdev2-frontend-pipeline-Pipeline-XyR1gjYFaMHo"
-    - "authdev2-ipv-stub-pipeline-Pipeline-TBqx6V6RvHRp"
-    - "authdev2-orch-stub-pipeline-Pipeline-jZwCtQF7khOL"
-    - "authdev2-utils-pipeline-Pipeline-xGaHgetcwIU6"
-    - "authdev2-amc-stub-pipeline-Pipeline-VmivlVPaDCjK"
-    - "authdev2-account-management-pipeline-Pipeline-kXlK83uNLuE3"
-    - "authdev2-stubs-api-pipeline-Pipeline-NTWn1YuwaL60"
+  "App AuthDev2":
+    role_arn: "arn:aws:iam::975050272416:role/codepipeline-readonly"
+    pipelines:
+      - "authdev2-api-pipeline-Pipeline-yfa0OOUbijR6"
+      - "authdev2-frontend-pipeline-Pipeline-XyR1gjYFaMHo"
+      - "authdev2-ipv-stub-pipeline-Pipeline-TBqx6V6RvHRp"
+      - "authdev2-orch-stub-pipeline-Pipeline-jZwCtQF7khOL"
+      - "authdev2-utils-pipeline-Pipeline-xGaHgetcwIU6"
+      - "authdev2-amc-stub-pipeline-Pipeline-VmivlVPaDCjK"
+      - "authdev2-account-management-pipeline-Pipeline-kXlK83uNLuE3"
+      - "authdev2-stubs-api-pipeline-Pipeline-NTWn1YuwaL60"
 
-  "AuthDev3":
-    - "authdev3-api-pipeline-Pipeline-BLTtiqmZF4XP"
-    - "authdev3-frontend-pipeline-Pipeline-E3y8d3RUO6tg"
-    - "authdev3-ipv-stub-pipeline-Pipeline-992nNIfUJV2H"
-    - "authdev3-utils-pipeline-Pipeline-FwiXzvZIVis6"
-    - "authdev3-amc-stub-pipeline-Pipeline-tnbmGjulnM6w"
-    - "authdev3-account-management-pipeline-Pipeline-EBcYidlprjIA"
-    - "authdev3-stubs-api-pipeline-Pipeline-qrGrLdOWusGu"
+  "App AuthDev3":
+    role_arn: "arn:aws:iam::975050272416:role/codepipeline-readonly"
+    pipelines:
+      - "authdev3-api-pipeline-Pipeline-BLTtiqmZF4XP"
+      - "authdev3-frontend-pipeline-Pipeline-E3y8d3RUO6tg"
+      - "authdev3-ipv-stub-pipeline-Pipeline-992nNIfUJV2H"
+      - "authdev3-utils-pipeline-Pipeline-FwiXzvZIVis6"
+      - "authdev3-amc-stub-pipeline-Pipeline-tnbmGjulnM6w"
+      - "authdev3-account-management-pipeline-Pipeline-EBcYidlprjIA"
+      - "authdev3-stubs-api-pipeline-Pipeline-qrGrLdOWusGu"
 
-  "Development":
-    - "dev-auth-deploy-pipeline-Pipeline-1E412BA4D27N6"
-    - "authentication-api-pipeline-Pipeline-ixWCpfvSgkoH"
-    - "frontend-pipeline-Pipeline-V8ycwrVxDvQ3"
-    - "dev-ipv-stub-pipeline-Pipeline-WijzZZv94YOy"
-    - "dev-orch-stub-pipeline-Pipeline-1wh0OC935buX"
-    - "dev-utils-pipeline-Pipeline-vYNwNcPwvBWj"
-    - "pipeline-visualiser-pipeline-Pipeline-SwFlDSqO25P2"
-    - "dev-amc-stub-pipeline-Pipeline-cQLCuTTlcI3v"
-    - "dev-account-management-pipeline-Pipeline-gVNBQHLGiM4b"
-    - "dev-stubs-api-pipeline-Pipeline-b70Oq4IK7nuX"
-    - "dev-smoke-test-pipeline-Pipeline-UkGL5OAHqjii"
-    - "dev-apex-website-pipeline-Pipeline-aoEHfnuhMkzm"
+  "App Development":
+    role_arn: "arn:aws:iam::975050272416:role/codepipeline-readonly"
+    pipelines:
+      - "authentication-api-pipeline-Pipeline-ixWCpfvSgkoH"
+      - "frontend-pipeline-Pipeline-V8ycwrVxDvQ3"
+      - "dev-ipv-stub-pipeline-Pipeline-WijzZZv94YOy"
+      - "dev-orch-stub-pipeline-Pipeline-1wh0OC935buX"
+      - "dev-utils-pipeline-Pipeline-vYNwNcPwvBWj"
+      - "dev-amc-stub-pipeline-Pipeline-cQLCuTTlcI3v"
+      - "dev-account-management-pipeline-Pipeline-gVNBQHLGiM4b"
+      - "dev-stubs-api-pipeline-Pipeline-b70Oq4IK7nuX"
+      - "dev-smoke-test-pipeline-Pipeline-UkGL5OAHqjii"
+      - "dev-apex-website-pipeline-Pipeline-aoEHfnuhMkzm"
 
-  "Build":
-    # - "build-auth-deploy-pipeline-Pipeline-10J9HBNB0B4ID"
-    - "account-data-api-pipeline-Pipeline-bs3nT5tgqRYe"
-    - "utils-pipeline-Pipeline-P9HIaBcPZEfu"
-    - "build-amc-stub-pipeline-Pipeline-H99su4K2Rw2V"
-    - "account-management-api-pipeline-Pipeline-DEWqI1AQlzzf"
-    - "build-stubs-api-pipeline-Pipeline-ATsHc8lKwQgB"
-    - "smoke-test-pipeline-Pipeline-oTfHySp2dSoj"
-    - "authentication-api-pipeline-Pipeline-J0TH4tdjtXf8"
-    - "build-orch-stub-pipeline-Pipeline-eWEdZuWPJ0em"
-    - "build-ipv-stub-pipeline-Pipeline-ByVbLEP0fAhF"
-    - "frontend-pipeline-Pipeline-SL4I8EJA5OX8"
-    - "apex-website-pipeline-Pipeline-sIa9tZ9RP8Ku"
+  "App Build":
+    role_arn: "arn:aws:iam::058264536367:role/codepipeline-readonly"
+    pipelines:
+      - "account-data-api-pipeline-Pipeline-bs3nT5tgqRYe"
+      - "utils-pipeline-Pipeline-P9HIaBcPZEfu"
+      - "build-amc-stub-pipeline-Pipeline-H99su4K2Rw2V"
+      - "account-management-api-pipeline-Pipeline-DEWqI1AQlzzf"
+      - "build-stubs-api-pipeline-Pipeline-ATsHc8lKwQgB"
+      - "smoke-test-pipeline-Pipeline-oTfHySp2dSoj"
+      - "authentication-api-pipeline-Pipeline-J0TH4tdjtXf8"
+      - "build-orch-stub-pipeline-Pipeline-eWEdZuWPJ0em"
+      - "build-ipv-stub-pipeline-Pipeline-ByVbLEP0fAhF"
+      - "frontend-pipeline-Pipeline-SL4I8EJA5OX8"
+      - "apex-website-pipeline-Pipeline-sIa9tZ9RP8Ku"
 
-  "Staging":
-    # - "staging-auth-deploy-pipeline-Pipeline-1NUV2VTLJV45Q"
-    - "frontend-pipeline-Pipeline-IuhxX517jeVi"
-    - "account-management-api-pipeline-Pipeline-viSsrMLO9RHk"
-    - "utils-pipeline-Pipeline-yRR3YJT1mfYd"
-    - "account-data-api-pipeline-Pipeline-oThDTug3eZaX"
-    - "authentication-api-pipeline-Pipeline-xLhs2z6zSo0L"
-    - "smoke-test-pipeline-Pipeline-pQHrrdpmdyKV"
-    - "staging-orch-stub-pipeline-Pipeline-1ihd92qnIvyQ"
-    - "apex-website-pipeline-Pipeline-EapGb4WqPr5T"
+  "App Staging":
+    role_arn: "arn:aws:iam::851725205974:role/codepipeline-readonly"
+    pipelines:
+      - "frontend-pipeline-Pipeline-IuhxX517jeVi"
+      - "account-management-api-pipeline-Pipeline-viSsrMLO9RHk"
+      - "utils-pipeline-Pipeline-yRR3YJT1mfYd"
+      - "account-data-api-pipeline-Pipeline-oThDTug3eZaX"
+      - "authentication-api-pipeline-Pipeline-xLhs2z6zSo0L"
+      - "smoke-test-pipeline-Pipeline-pQHrrdpmdyKV"
+      - "staging-orch-stub-pipeline-Pipeline-1ihd92qnIvyQ"
+      - "apex-website-pipeline-Pipeline-EapGb4WqPr5T"
 
-  "Integration":
-    # - "integration-auth-deploy-pipeline-Pipeline-1UWXGCHOA9J56"
-    - "utils-pipeline-Pipeline-Xn7jUjAuQSis"
-    - "account-data-api-pipeline-Pipeline-2T8aCNiDlQ9d"
-    - "account-management-api-pipeline-Pipeline-mz8xAYqCVtAu"
-    - "authentication-api-pipeline-Pipeline-wooHFmPETNaC"
-    - "frontend-pipeline-Pipeline-RY2DjNds4FDr"
-    - "smoke-test-pipeline-Pipeline-cW8HSFyOk4os"
-    - "apex-website-pipeline-Pipeline-oIMozwnxm1sK"
+  "App Integration":
+    role_arn: "arn:aws:iam::211125600642:role/codepipeline-readonly"
+    pipelines:
+      - "utils-pipeline-Pipeline-Xn7jUjAuQSis"
+      - "account-data-api-pipeline-Pipeline-2T8aCNiDlQ9d"
+      - "account-management-api-pipeline-Pipeline-mz8xAYqCVtAu"
+      - "authentication-api-pipeline-Pipeline-wooHFmPETNaC"
+      - "frontend-pipeline-Pipeline-RY2DjNds4FDr"
+      - "smoke-test-pipeline-Pipeline-cW8HSFyOk4os"
+      - "apex-website-pipeline-Pipeline-oIMozwnxm1sK"
 
-  "production":
-    # - "production-auth-deploy-pipeline-Pipeline-1T9RTE3C9TF3B"
-    - "utils-pipeline-Pipeline-NezG5U6pB4yK"
-    - "account-data-api-pipeline-Pipeline-bj93hC8otdMZ"
-    - "account-management-api-pipeline-Pipeline-WiFjFTElG09q"
-    - "authentication-api-pipeline-Pipeline-SiKUP0wEqZcl"
-    - "frontend-pipeline-Pipeline-joHvvuff3HGS"
-    - "smoke-test-pipeline-Pipeline-0u8AKyrgCc8S"
-    - "apex-website-pipeline-Pipeline-704ZaTh6wMlX"
+  "App production":
+    role_arn: "arn:aws:iam::211125303002:role/codepipeline-readonly"
+    pipelines:
+      - "utils-pipeline-Pipeline-NezG5U6pB4yK"
+      - "account-data-api-pipeline-Pipeline-bj93hC8otdMZ"
+      - "account-management-api-pipeline-Pipeline-WiFjFTElG09q"
+      - "authentication-api-pipeline-Pipeline-SiKUP0wEqZcl"
+      - "frontend-pipeline-Pipeline-joHvvuff3HGS"
+      - "smoke-test-pipeline-Pipeline-0u8AKyrgCc8S"
+      - "apex-website-pipeline-Pipeline-704ZaTh6wMlX"
+
+  "Experian AuthDev1":
+    role_arn: "arn:aws:iam::590183679200:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-authdev1-Pipeline-9N095v6TSmT9"
+      - "phone-check-pipeline-authdev1-Pipeline-u1RJFSRnxGFO"
+
+  "Experian AuthDev2":
+    role_arn: "arn:aws:iam::590183679200:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-authdev2-Pipeline-maqifOXykk5r"
+      - "phone-check-pipeline-authdev2-Pipeline-nezeJomBsIH5"
+
+  "Experian AuthDev3":
+    role_arn: "arn:aws:iam::590183679200:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-authdev3-Pipeline-TByqtBwu2uMC"
+      - "phone-check-pipeline-authdev3-Pipeline-1PcheW0ctigg"
+
+  "Experian Development":
+    role_arn: "arn:aws:iam::590183679200:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-dev-Pipeline-Z93YUQIPFZIT"
+      - "phone-check-pipeline-dev-Pipeline-SbLA6GqlZe74"
+
+  "Experian Build":
+    role_arn: "arn:aws:iam::851725166715:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-build-Pipeline-1M6MS3T8E3YRH"
+      - "phone-check-pipeline-build-Pipeline-gW5qZo5RNjKf"
+
+  "Experian Staging":
+    role_arn: "arn:aws:iam::891377189576:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-staging-Pipeline-T3ZKVCBJL8VM"
+      - "phone-check-pipeline-staging-Pipeline-mPI0OD8pSMBu"
+
+  "Experian Integration":
+    role_arn: "arn:aws:iam::211125427676:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-integration-Pipeline-1E3L18OAVBT5H"
+      - "phone-check-pipeline-integration-Pipeline-vZNJ6Q77RnJc"
+
+  "Experian production":
+    role_arn: "arn:aws:iam::637423504848:role/codepipeline-readonly"
+    pipelines:
+      - "email-check-pipeline-production-Pipeline-JMCY0NHBI6YL"
+      - "phone-check-pipeline-production-Pipeline-CUqxNR9ouiXZ"
+
+  "Data Development":
+    role_arn: "arn:aws:iam::653994557586:role/codepipeline-readonly"
+    pipelines:
+      - "dev-auth-deploy-pipeline-Pipeline-1E412BA4D27N6"
+
+  # "Data Build":
+  #   role_arn: "arn:aws:iam::XXXXXXXXXXXX:role/codepipeline-readonly"
+  #   pipelines:
+  #     - "build-auth-deploy-pipeline-Pipeline-10J9HBNB0B4ID"
+
+  # "Data Staging":
+  #   role_arn: "arn:aws:iam::XXXXXXXXXXXX:role/codepipeline-readonly"
+  #   pipelines:
+  #     - "staging-auth-deploy-pipeline-Pipeline-1NUV2VTLJV45Q"
+
+  # "Data Integration":
+  #   role_arn: "arn:aws:iam::XXXXXXXXXXXX:role/codepipeline-readonly"
+  #   pipelines:
+  #     - "integration-auth-deploy-pipeline-Pipeline-1UWXGCHOA9J56"
+
+  # "Data production":
+  #   role_arn: "arn:aws:iam::XXXXXXXXXXXX:role/codepipeline-readonly"
+  #   pipelines:
+  #     - "production-auth-deploy-pipeline-Pipeline-1T9RTE3C9TF3B"

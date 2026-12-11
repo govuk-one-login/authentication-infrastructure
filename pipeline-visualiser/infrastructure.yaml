@@ -50,7 +50,7 @@ Resources:
           FromPort: 443
           ToPort: 443
           DestinationSecurityGroupId:
-            Fn::ImportValue: "vpc-AWSServicesEndpointSecurityGroupId"
+            Fn::ImportValue: !Sub ${VpcStackName}-AWSServicesEndpointSecurityGroupId
       Tags:
         - Key: Name
           Value: !Sub "${Environment}-pipeline-visualiser-sg"
@@ -194,7 +194,7 @@ Resources:
         - Fn::ImportValue: !Sub ${VpcStackName}-PrivateSubnetIdB
         - Fn::ImportValue: !Sub ${VpcStackName}-PrivateSubnetIdC
       SecurityGroupIds:
-        - Fn::ImportValue: "vpc-AWSServicesEndpointSecurityGroupId"
+        - Fn::ImportValue: !Sub ${VpcStackName}-AWSServicesEndpointSecurityGroupId
       PrivateDnsEnabled: true
 
   # ECS Task Definition

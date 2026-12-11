@@ -50,6 +50,18 @@ class PipelineHistoryStore
     puts "Error saving execution history for #{pipeline_name}: #{e.message}"
   end
 
+  def exists?(pipeline_name, execution_id)
+    return false unless TABLE_NAME
+
+    result = @client.get_item(
+      table_name: TABLE_NAME,
+      key: { "pipeline_name" => pipeline_name, "execution_id" => execution_id }
+    )
+    !result.item.nil?
+  rescue StandardError
+    false
+  end
+
   def fetch_history(pipeline_name, limit: 20)
     return [] unless TABLE_NAME
 
