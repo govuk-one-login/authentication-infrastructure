@@ -33,7 +33,7 @@
   },
   {
     "ParameterKey": "VpcStackName",
-    "ParameterValue": "vpc"
+    "ParameterValue": "spoke-vpc"
   },
   {
     "ParameterKey": "OneLoginRepositoryName",
@@ -54,6 +54,14 @@
   {
     "ParameterKey": "LambdaCanaryDeployment",
     "ParameterValue": "AllAtOnce"
+  },
+  {
+    "ParameterKey": "SlackNotificationType",
+    "ParameterValue": "Failures"
+  },
+  {
+    "ParameterKey": "BuildNotificationStackName",
+    "ParameterValue": "build-notifications"
   },
   {
     "ParameterKey": "AccessDynamoDBAccounts",
